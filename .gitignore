@@ -3,3 +3,7 @@ __pycache__/
 /data/food5k.zip
 /data/food5k.zip.part
 /data/raw/
+/data/processed/
+/data/augmented/
+/data/features/
+/models/

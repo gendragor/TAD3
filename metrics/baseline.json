@@ -1,0 +1,22 @@
+{
+  "model": "logistic_regression",
+  "split": "validation",
+  "training_images": 3000,
+  "validation_images": 1000,
+  "accuracy": 0.705,
+  "f1_macro": 0.7049643006803823,
+  "classes": [
+    "food",
+    "non_food"
+  ],
+  "confusion_matrix": [
+    [
+      358,
+      142
+    ],
+    [
+      153,
+      347
+    ]
+  ]
+}

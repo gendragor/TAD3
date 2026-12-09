@@ -1,0 +1,77 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -X utf8 prepare_dataset.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 840fdb9a23c98313dde45246036c291f.dir
+      size: 452697142
+      nfiles: 5000
+    - path: prepare_dataset.py
+      hash: md5
+      md5: 0a7ceae3fc8bab07b493b37c65d8fc37
+      size: 1009
+    - path: requirements.txt
+      hash: md5
+      md5: aade2d75d0a12a4f353caffa10e48190
+      size: 145
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 08f74ce53737a3efc621677946df2534.dir
+      size: 12238799
+      nfiles: 5000
+  augment:
+    cmd: python -X utf8 augment_dataset.py --seed 42 --copies-per-image 1
+    deps:
+    - path: augment_dataset.py
+      hash: md5
+      md5: f2d1fb66429ae4a69c0389475b24ab05
+      size: 2209
+    - path: data/processed/training
+      hash: md5
+      md5: 79b5bd2fd8065a41f6274692ee2eabc0.dir
+      size: 7335843
+      nfiles: 3000
+    - path: requirements.txt
+      hash: md5
+      md5: aade2d75d0a12a4f353caffa10e48190
+      size: 145
+    outs:
+    - path: data/augmented/training
+      hash: md5
+      md5: fcc541681e34fd7bf1bfa4a869ca525b.dir
+      size: 6535653
+      nfiles: 3000
+  features:
+    cmd: python -X utf8 extract_features.py
+    deps:
+    - path: data/augmented/training
+      hash: md5
+      md5: fcc541681e34fd7bf1bfa4a869ca525b.dir
+      size: 6535653
+      nfiles: 3000
+    - path: data/processed
+      hash: md5
+      md5: 08f74ce53737a3efc621677946df2534.dir
+      size: 12238799
+      nfiles: 5000
+    - path: extract_features.py
+      hash: md5
+      md5: 2cd3dd6397bd513f959f1b5ad2595d34
+      size: 1104
+    - path: requirements.txt
+      hash: md5
+      md5: aade2d75d0a12a4f353caffa10e48190
+      size: 145
+    - path: train_baseline.py
+      hash: md5
+      md5: ddd4fd34803ac4afd7c6f84b0936b349
+      size: 3501
+    outs:
+    - path: data/features
+      hash: md5
+      md5: 446592d0e104eefc415309d7a901ab68.dir
+      size: 19714056
+      nfiles: 4

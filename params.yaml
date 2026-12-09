@@ -1,0 +1,7 @@
+augmentation:
+  seed: 42
+  copies_per_image: 1
+train:
+  model: logistic_regression
+  use_augmented: false
+  seed: 42

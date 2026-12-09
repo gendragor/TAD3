@@ -1,0 +1,68 @@
+stages:
+  prepare:
+    cmd: python -X utf8 prepare_dataset.py
+    deps:
+      - prepare_dataset.py
+      - requirements.txt
+      - data/raw
+    outs:
+      - data/processed
+
+  augment:
+    cmd: >-
+      python -X utf8 augment_dataset.py --seed ${augmentation.seed}
+      --copies-per-image ${augmentation.copies_per_image}
+    deps:
+      - augment_dataset.py
+      - requirements.txt
+      - data/processed/training
+    outs:
+      - data/augmented/training
+
+  features:
+    cmd: python -X utf8 extract_features.py
+    deps:
+      - extract_features.py
+      - train_baseline.py
+      - requirements.txt
+      - data/processed
+      - data/augmented/training
+    outs:
+      - data/features
+
+  train:
+    cmd: >-
+      python -X utf8 train_model.py --model ${train.model}
+      --use-augmented ${train.use_augmented} --seed ${train.seed}
+    params:
+      - train.model
+      - train.use_augmented
+      - train.seed
+    deps:
+      - train_model.py
+      - extract_features.py
+      - requirements.txt
+      - data/features/training.npz
+      - data/features/augmented.npz
+      - data/features/validation.npz
+    outs:
+      - models/model.joblib
+    metrics:
+      - metrics/train.json:
+          cache: false
+
+  evaluate:
+    cmd: python -X utf8 evaluate_model.py
+    deps:
+      - evaluate_model.py
+      - extract_features.py
+      - train_baseline.py
+      - requirements.txt
+      - data/features/evaluation.npz
+      - models/model.joblib
+    metrics:
+      - metrics/evaluation.json:
+          cache: false
+    outs:
+      - metrics/confusion_matrix.json:
+          cache: false

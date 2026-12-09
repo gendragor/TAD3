@@ -31,8 +31,12 @@ def main() -> None:
 
     metrics_dir = Path("metrics")
     metrics_dir.mkdir(exist_ok=True)
-    (metrics_dir / "evaluation.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
-    (metrics_dir / "confusion_matrix.json").write_text(json.dumps(matrix, indent=2) + "\n", encoding="utf-8")
+    (metrics_dir / "evaluation.json").write_text(
+        json.dumps(metrics, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+    (metrics_dir / "confusion_matrix.json").write_text(
+        json.dumps(matrix, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     print(f"Проверено фотографий: {len(labels)}")
     print(f"Accuracy на evaluation: {metrics['accuracy']:.2%}")
     print(f"F1 macro на evaluation: {metrics['f1_macro']:.4f}")

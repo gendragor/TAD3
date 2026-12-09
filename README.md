@@ -64,7 +64,11 @@ dvc exp run --name svm-original -S train.model=svm -S train.use_augmented=false
 dvc exp run --name svm-augmented -S train.model=svm -S train.use_augmented=true
 dvc exp run --name forest-original -S train.model=random_forest -S train.use_augmented=false
 dvc exp run --name forest-augmented -S train.model=random_forest -S train.use_augmented=true
-dvc exp show --only-changed --no-pager
+python -X utf8 -m dvc exp show --csv --only-changed |
+    ConvertFrom-Csv |
+    Where-Object Experiment |
+    Select-Object Experiment, training_images, validation_accuracy, accuracy, f1_macro |
+    Format-Table -AutoSize
 ```
 
 `metrics/train.json` содержит показатели на `validation`. `metrics/evaluation.json` и `metrics/confusion_matrix.json` содержат итоговые метрики и матрицу ошибок выбранного эксперимента. Для демонстрации восстанови один эксперимент и классифицируй фотографию.

@@ -57,7 +57,7 @@ def main() -> None:
     metrics_path.parent.mkdir(exist_ok=True)
     artifact = {"estimator": model, "model": args.model, "use_augmented": use_augmented}
     joblib.dump(artifact, model_path)
-    metrics_path.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
+    metrics_path.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Accuracy на validation: {metrics['validation_accuracy']:.2%}")
 
 
